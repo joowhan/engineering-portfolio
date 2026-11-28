@@ -1,14 +1,18 @@
 (() => {
   const links = Array.from(document.querySelectorAll('[data-nav]'));
   const sections = links.map(link => document.getElementById(link.dataset.nav)).filter(Boolean);
-  if (sections.length) {
+  const progress = document.querySelector('.progress-track i');
+  if (sections.length || progress) {
     let scheduled = false;
     const refreshNavigation = () => {
+      const scrollRange = document.documentElement.scrollHeight - innerHeight;
+      const fraction = scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0;
+      if (progress) progress.style.transform = 'scaleX(' + fraction + ')';
       let current = '';
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= 115) current = section.id;
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) {
+      if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) {
         current = sections[sections.length - 1].id;
       }
       for (const link of links) {
@@ -38,10 +42,34 @@
         }
       }
     }, { threshold: 0.12 });
-    document.querySelectorAll('.enter').forEach(card => {
+    document.querySelectorAll('.enter,.section-title,.story,.cv-section .records').forEach(card => {
       reveal.observe(card);
     });
   }
+
+  const status = document.querySelector('.announce');
+  let statusTimer;
+  document.querySelectorAll('.permalink').forEach(anchor => {
+    anchor.addEventListener('click', async event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!window.isSecureContext || !navigator.clipboard) return;
+      event.preventDefault();
+      try {
+        const target = new URL(document.querySelector('link[rel="canonical"]').href);
+        target.hash = anchor.hash;
+        await navigator.clipboard.writeText(target.href);
+        anchor.classList.add('copied');
+        clearTimeout(statusTimer);
+        if (status) status.textContent = '섹션 주소를 복사했습니다.';
+        statusTimer = setTimeout(() => {
+          document.querySelectorAll('.permalink.copied').forEach(el => el.classList.remove('copied'));
+          if (status) status.textContent = '';
+        }, 1600);
+      } catch {
+        location.hash = anchor.hash;
+      }
+    });
+  });
 
   const video = document.querySelector('.video-host');
   if (video) {
