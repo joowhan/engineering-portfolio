@@ -120,15 +120,22 @@
 .career-story li { position: relative; padding-inline-start: 1em; }
 .career-dash { position: absolute; inset-inline-start: 0; color: #456a92; font-weight: 600; }
 .ai-wizard { border-bottom: 1px solid var(--line); padding-bottom: 22px; }
-.ai-methods { margin: 8px 0 0; }
-.ai-methods > div { display: grid; grid-template-columns: 135px minmax(0,1fr); gap: 24px; padding: 15px 2px; border-bottom: 1px solid var(--line); }
-.ai-methods dt { font-weight: 600; color: #244d80; }
-.ai-methods dd, .ai-evaluation p { font-size: 1rem; line-height: 1.68; color: var(--body); max-width: 90ch; }
 .ai-evaluation { margin-top: 18px; padding: 5px 0 5px 16px; border-left: 3px solid #87ace4; }
+.ai-evaluation p { font-size: 1rem; line-height: 1.68; color: var(--body); max-width: 90ch; }
 .ai-evaluation h4 { margin: 0 0 5px; font-size: 1.04rem; color: var(--ink); }
 .ai-evaluation .related { margin-right: 10px; }
 .ai-screen { cursor: pointer; }
-@media (max-width: 640px) {
-  .ai-methods > div { display: block; }
-  .ai-methods dt { margin-bottom: 4px; }
+.ai-function { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.ai-function h3, .ai-function h4 { margin: 0; color: var(--ink); font-size: 1.13rem; }
+.ai-question { margin: 5px 0 11px; color: #315886; font-weight: 500; }
+.ai-explainer { margin: 0; }
+.ai-explainer > div { display: grid; grid-template-columns: 6em minmax(0,1fr); gap: 12px; margin-top: 7px; }
+.ai-explainer dt { font-size: .93rem; line-height: 1.75; font-weight: 600; color: #445a74; }
+.ai-explainer dd { margin: 0; max-width: 80ch; color: var(--body); line-height: 1.7; }
+.ai-explainer ol { margin: 0; padding: 0 0 0 1.25em; list-style: decimal; }
+.ai-explainer li + li { margin-top: 4px; }
+.ai-explainer li::marker { color: #416898; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .ai-explainer > div { display: block; margin-top: 10px; }
+  .ai-explainer dt { margin-bottom: 1px; }
 }
